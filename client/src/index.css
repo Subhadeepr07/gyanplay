@@ -1,0 +1,315 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: 'Baloo 2', 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #0f0e17;
+    color: #fffffe;
+    min-height: 100vh;
+    overflow-x: hidden;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  input, select, textarea {
+    font-family: inherit;
+    outline: none;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+}
+
+@layer components {
+  /* ── Game Card ─────────────────────────────────────────────── */
+  .game-card {
+    @apply relative overflow-hidden rounded-3xl;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  .game-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    border-color: rgba(255,255,255,0.2);
+  }
+
+  /* ── Buttons ───────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-bold text-white text-lg;
+    background: linear-gradient(135deg, #d946ef, #7c3aed);
+    box-shadow: 0 4px 20px rgba(217, 70, 239, 0.4);
+    transition: all 0.25s ease;
+    min-height: 52px;
+    touch-action: manipulation;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(217, 70, 239, 0.6);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-bold text-lg;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.2);
+    color: white;
+    transition: all 0.25s ease;
+    min-height: 52px;
+    touch-action: manipulation;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255,255,255,0.18);
+    border-color: rgba(255,255,255,0.4);
+    transform: translateY(-2px);
+  }
+
+  .btn-success {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl font-bold text-white text-lg;
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+    transition: all 0.25s ease;
+    min-height: 52px;
+  }
+
+  .btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(16, 185, 129, 0.6);
+  }
+
+  /* ── PIN Pad ─────────────────────────────────────────────────── */
+  .pin-button {
+    @apply flex items-center justify-center w-16 h-16 rounded-2xl text-2xl font-bold text-white;
+    background: rgba(255,255,255,0.12);
+    border: 2px solid rgba(255,255,255,0.15);
+    transition: all 0.15s ease;
+    touch-action: manipulation;
+  }
+
+  .pin-button:active {
+    transform: scale(0.92);
+    background: rgba(255,255,255,0.25);
+  }
+
+  /* ── Subject Card ────────────────────────────────────────────── */
+  .subject-card {
+    @apply game-card p-5 cursor-pointer;
+    position: relative;
+  }
+
+  .subject-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--card-shine, linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 60%));
+    pointer-events: none;
+  }
+
+  /* ── Level Node ──────────────────────────────────────────────── */
+  .level-node {
+    @apply flex flex-col items-center justify-center rounded-full font-bold transition-all duration-300;
+    width: 72px;
+    height: 72px;
+    touch-action: manipulation;
+  }
+
+  .level-node.unlocked {
+    box-shadow: 0 0 0 4px rgba(255,215,0,0.3), 0 8px 20px rgba(0,0,0,0.3);
+  }
+
+  .level-node.completed {
+    box-shadow: 0 0 0 4px rgba(16,185,129,0.5), 0 8px 20px rgba(16,185,129,0.2);
+  }
+
+  .level-node.locked {
+    filter: grayscale(0.7) brightness(0.6);
+  }
+
+  /* ── Answer Options ──────────────────────────────────────────── */
+  .answer-option {
+    @apply w-full p-4 rounded-2xl font-semibold text-lg text-left transition-all duration-200;
+    background: rgba(255,255,255,0.08);
+    border: 2px solid rgba(255,255,255,0.12);
+    touch-action: manipulation;
+    min-height: 60px;
+  }
+
+  .answer-option:hover {
+    background: rgba(255,255,255,0.14);
+    border-color: rgba(255,255,255,0.25);
+    transform: translateX(4px);
+  }
+
+  .answer-option.correct {
+    background: rgba(16, 185, 129, 0.2) !important;
+    border-color: #10b981 !important;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+  }
+
+  .answer-option.wrong {
+    background: rgba(239, 68, 68, 0.2) !important;
+    border-color: #ef4444 !important;
+    animation: shake 0.4s ease-in-out;
+  }
+
+  .answer-option.selected {
+    background: rgba(217, 70, 239, 0.2);
+    border-color: #d946ef;
+  }
+
+  /* ── XP Bar ──────────────────────────────────────────────────── */
+  .xp-bar {
+    @apply relative h-4 rounded-full overflow-hidden;
+    background: rgba(255,255,255,0.1);
+  }
+
+  .xp-bar-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+    background: linear-gradient(90deg, #7c3aed, #d946ef, #f59e0b);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+
+  /* ── Star Display ────────────────────────────────────────────── */
+  .star {
+    @apply inline-block;
+    filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.8));
+    font-size: 2rem;
+  }
+
+  .star.empty {
+    filter: grayscale(1) brightness(0.5);
+  }
+
+  /* ── Badge ───────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-bold;
+    background: rgba(255,215,0,0.15);
+    border: 1px solid rgba(255,215,0,0.3);
+    color: #fbbf24;
+  }
+
+  /* ── Skeleton ────────────────────────────────────────────────── */
+  .skeleton {
+    @apply rounded-2xl;
+    background: linear-gradient(90deg, rgba(255,255,255,0.05) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.05) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* ── Glass Panel ─────────────────────────────────────────────── */
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* ── Drag Target ─────────────────────────────────────────────── */
+  .drag-target {
+    @apply min-h-14 rounded-2xl border-2 border-dashed flex items-center justify-center;
+    border-color: rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.05);
+    transition: all 0.2s;
+  }
+
+  .drag-target.over {
+    border-color: #d946ef;
+    background: rgba(217,70,239,0.1);
+    box-shadow: 0 0 15px rgba(217,70,239,0.3);
+  }
+
+  /* ── Streak Flame ─────────────────────────────────────────────── */
+  .streak-flame {
+    animation: float 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.7));
+  }
+
+  /* ── Hindi Text ───────────────────────────────────────────────── */
+  .text-hindi {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    font-size: 0.9em;
+    opacity: 0.85;
+    line-height: 1.5;
+  }
+
+  /* ── Confetti particle ────────────────────────────────────────── */
+  .confetti-particle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+  }
+
+  @keyframes confettiFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(300px) rotate(720deg); opacity: 0; }
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #d946ef, #7c3aed, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #FFD700, #FFA500, #FFD700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 16px); }
+  .safe-top { padding-top: env(safe-area-inset-top, 0px); }
+}
